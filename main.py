@@ -20,8 +20,11 @@ def main() -> None:
     text = SENTENCE.strip()
     assert 1 <= len(text) <= 240, f"sentence is {len(text)} chars, must be 1-240"
     assert text.strip(), "sentence must not be only whitespace"
+    # Exactly one sentence: a single terminal period, no other sentence ends.
+    assert text.endswith(".") and text.count(".") == 1, "entry must be one sentence"
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text + "\n")
+    print(f"wrote {len(text)}-character sentence to {output_dir}/entry.txt")
 
 
 if __name__ == "__main__":
